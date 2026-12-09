@@ -1,0 +1,18 @@
+<section class="property-list-section">
+  <div class="list-header">
+    <div>
+      <h2 class="section-title">Available homes</h2>
+      <p class="section-subtitle">3 verified homes in Greater Cairo</p>
+    </div>
+    <button class="recommend-btn">
+      Recommended
+      <i class="fas fa-chevron-down"></i>
+    </button>
+  </div>
+
+  <div class="cards-grid">
+    @for (property of properties; track property.id) {
+      <app-property-card [property]="property" />
+    }
+  </div>
+</section>

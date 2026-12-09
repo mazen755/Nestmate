@@ -1,0 +1,53 @@
+<div class="property-card">
+  <div class="card-image">
+    <img [src]="property.image" [alt]="property.title" />
+    <button class="favorite-btn">
+      <i class="far fa-heart"></i>
+    </button>
+    @if (property.verified) {
+      <span class="verified-badge">
+        <i class="fas fa-check-circle"></i>
+        Verified
+      </span>
+    }
+  </div>
+
+  <div class="card-body">
+    <div class="card-header">
+      <span class="room-type">{{ property.type }}</span>
+      @if (property.matchScore) {
+        <span class="match-badge">
+          <i class="fas fa-check"></i>
+          {{ property.matchScore }}% match
+        </span>
+      }
+    </div>
+
+    <h3 class="card-title">{{ property.title }}</h3>
+
+    <div class="card-location">
+      <i class="fas fa-map-marker-alt"></i>
+      {{ property.location }}
+    </div>
+
+    <div class="card-amenities">
+      @if (property.furnished) {
+        <span class="amenity"><i class="fas fa-couch"></i> Furnished</span>
+      }
+      @if (property.wifi) {
+        <span class="amenity"><i class="fas fa-wifi"></i> Wi-fi</span>
+      }
+      @if (property.ac) {
+        <span class="amenity"><i class="fas fa-snowflake"></i> A/C</span>
+      }
+    </div>
+
+    <div class="card-footer">
+      <div class="price">
+        <span class="price-amount">EGP {{ property.price | number }}</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <a href="#" class="view-btn">View home <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>

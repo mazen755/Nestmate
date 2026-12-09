@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="8" fill="#B8322B"/>
+          <path d="M12 28V18L20 12L28 18V28H22V22H18V28H12Z" fill="white"/>
+        </svg>
+        <span class="logo-text">Nestmate</span>
+      </a>
+    </div>
+
+    <div class="navbar-center">
+      @for (link of navLinks; track link.label) {
+        <a href="#" class="nav-link" [class.active]="link.active">
+          {{ link.label }}
+        </a>
+      }
+    </div>
+
+    <div class="navbar-right">
+      <button class="account-btn">
+        <i class="fas fa-user-circle"></i>
+        Student account
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+  </div>
+</nav>

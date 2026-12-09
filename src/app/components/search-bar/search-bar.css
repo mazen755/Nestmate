@@ -1,0 +1,110 @@
+.search-bar {
+  padding: 0 2rem;
+  margin-top: -1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.search-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid #E8E2DB;
+}
+
+.search-field {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.search-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #B8322B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.search-field label i {
+  font-size: 0.7rem;
+}
+
+.search-field select {
+  border: none;
+  background: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2D2D2D;
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  padding-right: 20px;
+}
+
+.search-field select:focus {
+  outline: none;
+}
+
+.search-divider {
+  width: 1px;
+  height: 40px;
+  background: #E8E2DB;
+  flex-shrink: 0;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #B8322B;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+  margin-left: 0.5rem;
+}
+
+.search-btn:hover {
+  background: #9E2A24;
+}
+
+.search-btn i {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .search-container {
+    flex-wrap: wrap;
+  }
+  .search-divider {
+    display: none;
+  }
+  .search-field {
+    flex: 1 1 45%;
+  }
+  .search-btn {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}

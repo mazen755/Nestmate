@@ -1,0 +1,10 @@
+<div class="filter-chips">
+  <div class="chips-container">
+    @for (filter of filters; track filter.label) {
+      <button class="chip" [class.active]="filter.active">
+        <i class="fas {{ filter.icon }}"></i>
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</div>
