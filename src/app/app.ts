@@ -1,16 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, Router } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
-import { Hero } from './components/hero/hero';
-import { SearchBar } from './components/search-bar/search-bar';
-import { FilterChips } from './components/filter-chips/filter-chips';
-import { PropertyList } from './components/property-list/property-list';
 import { Footer } from './components/footer/footer';
+import { AsyncPipe } from '@angular/common';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Navbar, Hero, SearchBar, FilterChips, PropertyList, Footer],
+  imports: [RouterOutlet, Navbar, Footer, AsyncPipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  private router = inject(Router);
+
+  isDetailPage$ = this.router.events.pipe(
+    map(() => this.router.url.startsWith('/property'))
+  );
+}

@@ -1,0 +1,88 @@
+@if (property) {
+  <div class="detail-page">
+    <div class="detail-container">
+      <a href="/" class="back-link" (click)="goBack(); $event.preventDefault()">
+        <i class="fas fa-arrow-left"></i>
+        Back to available homes
+      </a>
+
+      <div class="detail-badges">
+        @if (property.verified) {
+          <span class="badge verified">
+            <i class="fas fa-check-circle"></i>
+            Verified listing
+          </span>
+        }
+        <span class="badge type">{{ property.type }}</span>
+      </div>
+
+      <h1 class="detail-title">{{ property.title }}</h1>
+      <p class="detail-location">
+        <i class="fas fa-map-marker-alt"></i>
+        {{ property.location }}
+      </p>
+
+      <div class="detail-content">
+        <div class="detail-main">
+          <div class="detail-image">
+            <img [src]="property.image" [alt]="property.title" />
+          </div>
+
+          <div class="detail-info">
+            <div class="info-card about">
+              <h3>About the room</h3>
+              <p>A furnished private room in a shared apartment, with a desk by the window and a short commute to Cairo University.</p>
+              <div class="amenities-list">
+                @if (property.furnished) {
+                  <span class="amenity-tag">Furnished</span>
+                }
+                @if (property.wifi) {
+                  <span class="amenity-tag">Wi-fi</span>
+                }
+                @if (property.ac) {
+                  <span class="amenity-tag">A/C</span>
+                }
+                <span class="amenity-tag">Desk</span>
+              </div>
+            </div>
+
+            <div class="info-card match">
+              <h3>{{ property.matchScore || 96 }}% roommate match</h3>
+              <p>You and the current residents have similar sleep schedules, study habits and noise preferences.</p>
+              <a href="#" class="view-compatibility">View compatibility breakdown <i class="fas fa-chevron-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-sidebar">
+          <div class="price-card">
+            <div class="price">
+              <span class="price-amount">EGP {{ property.price | number }}</span>
+              <span class="price-period">/ month</span>
+            </div>
+
+            <h3 class="booking-title">Request to book</h3>
+            <p class="booking-desc">Send your preferred move-in date to the landlord. Your booking isn't confirmed until the landlord accepts.</p>
+
+            <div class="form-group">
+              <label>Preferred move-in</label>
+              <input type="date" value="2026-01-07" />
+            </div>
+
+            <div class="form-group">
+              <label>Message to landlord (optional)</label>
+              <textarea rows="3" placeholder="Introduce yourself or ask about the room."></textarea>
+            </div>
+
+            <button class="book-btn">
+              Send booking request
+              <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <p class="booking-note">Track the landlord's response in My bookings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,8 +1,12 @@
+<app-hero />
+<app-search-bar />
+<app-filter-chips />
+
 <section class="property-list-section">
   <div class="list-header">
     <div>
       <h2 class="section-title">Available homes</h2>
-      <p class="section-subtitle">3 verified homes in Greater Cairo</p>
+      <p class="section-subtitle">{{ properties.length }} verified homes in Greater Cairo</p>
     </div>
     <button class="recommend-btn">
       Recommended
@@ -12,7 +16,9 @@
 
   <div class="cards-grid">
     @for (property of properties; track property.id) {
-      <app-property-card [property]="property" />
+      <a [routerLink]="['/property', property.id]" class="card-link">
+        <app-property-card [property]="property" />
+      </a>
     }
   </div>
 </section>
